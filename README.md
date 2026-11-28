@@ -11,11 +11,22 @@ Tous les fichiers installables sont publiés automatiquement ici :
 
 | Appareil | Fichier à télécharger | Installation |
 |---|---|---|
-| Mac | `Mali IA Suite-x64.dmg` (ou `-arm64.dmg`) | Ouvre le `.dmg`, glisse l’app dans Applications |
-| Windows | `Mali IA Suite Setup.exe` | Double-clic, puis Suivant |
-| Linux | `Mali IA Suite.AppImage` | Rend exécutable, puis double-clic |
+| Mac Apple Silicon | `Mali.IA.Suite-1.0.0-arm64.dmg` | Ouvre le `.dmg`, glisse l’app dans Applications |
+| Mac Intel | `Mali.IA.Suite-1.0.0.dmg` | Idem |
+| Windows | `Mali.IA.Suite.Setup.1.0.0.exe` ou `Mali.IA.Suite.1.0.0.exe` (portable) | Double-clic, puis Suivant |
+| Linux | `Mali.IA.Suite-1.0.0.AppImage` ou le `.deb` | Rend exécutable, puis double-clic |
 | Android | `app-debug.apk` | Ouvre le fichier sur le téléphone, autorise « sources inconnues » |
-| iPhone / iPad | via Safari | Ouvre https://mali-ia-apps.onrender.com puis **Partager → Sur l’écran d’accueil** |
+| iPhone / iPad | via Safari | Ouvre un des deux sites puis **Partager → Sur l’écran d’accueil** |
+
+Liens directs (toujours la dernière version) :
+
+```
+https://github.com/mamadoukolykeita-arch/mali-ia-apps/releases/latest/download/app-debug.apk
+https://github.com/mamadoukolykeita-arch/mali-ia-apps/releases/latest/download/Mali.IA.Suite-1.0.0-arm64.dmg
+https://github.com/mamadoukolykeita-arch/mali-ia-apps/releases/latest/download/Mali.IA.Suite.Setup.1.0.0.exe
+```
+
+Applications non signées : sur Mac, ouvre avec un clic droit → **Ouvrir** la première fois.
 
 L’application utilise les sites permanents :
 - https://sahel-therm-ai.onrender.com
