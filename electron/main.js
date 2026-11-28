@@ -30,6 +30,14 @@ ipcMain.handle("open-external", (_event, url) => {
   return false;
 });
 
+ipcMain.on("get-app-info", (event) => {
+  event.returnValue = {
+    version: app.getVersion(),
+    platform: process.platform,
+    arch: process.arch,
+  };
+});
+
 app.whenReady().then(() => {
   Menu.setApplicationMenu(null);
   createWindow();

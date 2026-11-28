@@ -85,5 +85,54 @@ function updateStatus() {
 window.addEventListener("online", () => { updateStatus(); load(current, true); });
 window.addEventListener("offline", updateStatus);
 
+// ---------- Mise a jour automatique (application desktop uniquement) ----------
+const RELEASE_API = "https://api.github.com/repos/mamadoukolykeita-arch/mali-ia-apps/releases/latest";
+
+function isNewer(latest, current) {
+  const a = String(latest).split(".").map(Number);
+  const b = String(current).split(".").map(Number);
+  for (let i = 0; i < 3; i++) {
+    if ((a[i] || 0) > (b[i] || 0)) return true;
+    if ((a[i] || 0) < (b[i] || 0)) return false;
+  }
+  return false;
+}
+
+function assetFor(assets, platform, arch) {
+  const list = assets || [];
+  const name = (a) => a.name.toLowerCase();
+  if (platform === "darwin") {
+    return list.find((a) => name(a).includes("arm64") && name(a).endsWith(".dmg") && arch === "arm64")
+      || list.find((a) => name(a).includes(".dmg") && !name(a).includes("arm64") && arch !== "arm64")
+      || list.find((a) => name(a).endsWith(".dmg"));
+  }
+  if (platform === "win32") return list.find((a) => name(a).includes("setup") && name(a).endsWith(".exe"));
+  return list.find((a) => name(a).endsWith(".appimage"));
+}
+
+async function checkUpdate() {
+  if (!window.desktop?.version) return;
+  try {
+    const response = await fetch(RELEASE_API, { cache: "no-store" });
+    if (!response.ok) return;
+    const release = await response.json();
+    const latest = String(release.tag_name || "").replace(/^v/, "");
+    if (!isNewer(latest, window.desktop.version)) return;
+
+    const banner = document.getElementById("update-banner");
+    banner.hidden = false;
+    const asset = assetFor(release.assets, window.desktop.platform, window.desktop.arch);
+    document.getElementById("update-download").onclick = () => {
+      const url = asset?.browser_download_url || release.html_url;
+      if (window.desktop.openExternal) window.desktop.openExternal(url);
+      else window.open(url, "_blank");
+    };
+    document.getElementById("update-close").onclick = () => { banner.hidden = true; };
+  } catch (_) {
+    // Pas d'internet : on continue normalement.
+  }
+}
+
 updateStatus();
 load("sahel");
+checkUpdate();

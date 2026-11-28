@@ -1,6 +1,6 @@
 {
   "name": "mali-ia-suite",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Application desktop et mobile réunissant SAHEL-THERM AI et MaliAgri AI",
   "author": { "name": "Mamadou Koly Keita", "email": "mamadoukolykeita@icloud.com" },
   "main": "electron/main.js",
