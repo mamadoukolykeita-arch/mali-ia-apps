@@ -1,0 +1,13 @@
+{
+  "name": "Mali IA Suite - SAHEL-THERM & MaliAgri",
+  "short_name": "Mali IA",
+  "description": "Cartographie thermique et conseils agronomiques pour le Mali",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c1520",
+  "theme_color": "#0c1520",
+  "icons": [
+    { "src": "../assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1520">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Mali IA Suite</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../assets/icon-512.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span>🇲🇱</span></div>
+        <div class="brand-text"><strong>Mali IA</strong><small>Suite</small></div>
+      </div>
+
+      <p class="nav-label">APPLICATIONS</p>
+      <nav class="nav">
+        <button class="nav-item active" data-app="sahel" type="button">
+          <span class="nav-icon warm">🌡️</span>
+          <span class="nav-copy"><strong>SAHEL-THERM AI</strong><small>Cartographie thermique</small></span>
+        </button>
+        <button class="nav-item" data-app="maliagri" type="button">
+          <span class="nav-icon green">🌱</span>
+          <span class="nav-copy"><strong>MaliAgri AI</strong><small>Conseils agronomiques</small></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="status"><span class="dot" id="dot"></span><span id="status-text">Connexion…</span></div>
+        <p class="hint">Données satellites et recommandations IA</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="titles">
+          <h1 id="app-title">SAHEL-THERM AI</h1>
+          <p id="app-subtitle">Températures de surface au Mali · 2000-2026</p>
+        </div>
+        <div class="actions">
+          <button class="icon-btn" id="refresh" type="button" title="Actualiser" aria-label="Actualiser">↻</button>
+          <button class="icon-btn" id="external" type="button" title="Ouvrir dans le navigateur" aria-label="Ouvrir dans le navigateur">↗</button>
+        </div>
+      </header>
+
+      <section class="viewport">
+        <div class="loader" id="loader">
+          <div class="spinner"></div>
+          <strong>Chargement de l’application…</strong>
+          <small id="loader-hint">Première visite : ~50 secondes (serveur gratuit).</small>
+        </div>
+        <iframe id="frame" title="Application" allow="geolocation; camera; microphone; fullscreen" allowfullscreen></iframe>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

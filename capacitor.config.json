@@ -1,0 +1,7 @@
+{
+  "appId": "com.sahel.maliia.suite",
+  "appName": "Mali IA Suite",
+  "webDir": "web",
+  "server": { "androidScheme": "https" },
+  "loggingBehavior": "none"
+}

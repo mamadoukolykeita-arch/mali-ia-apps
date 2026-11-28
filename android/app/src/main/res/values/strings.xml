@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mali IA Suite</string>
+    <string name="title_activity_main">Mali IA Suite</string>
+    <string name="package_name">com.sahel.maliia.suite</string>
+    <string name="custom_url_scheme">com.sahel.maliia.suite</string>
+</resources>
